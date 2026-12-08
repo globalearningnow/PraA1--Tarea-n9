@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-A1 · Prepara la Unidad 9 · ¿Qué desea?</title>
+<style>
+  :root{
+    --green-dark:#1B6B49; --green:#1B8A5A; --green-mid:#2A9466; --green-bright:#2BA36F; --green-pale:#BDE8CE;
+    --mint:#DCF6E7; --bg:#F0FBF4; --text:#1F2A25; --muted:#5E6F66;
+    --ok:#2BA36F; --bad:#C4622D; --white:#FFFFFF; --card-border:#C8F0D8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.45}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px 40px}
+  header{background:var(--green-dark);color:var(--white);padding:28px 16px 24px;text-align:center}
+  .eyebrow{display:inline-block;background:var(--green-bright);color:var(--white);font-size:12px;font-weight:700;letter-spacing:.08em;padding:5px 14px;border-radius:20px;text-transform:uppercase}
+  h1{font-family:Cambria,Georgia,serif;font-size:34px;margin:12px 0 6px}
+  .sub{margin:0;opacity:.92}
+  .progress{max-width:860px;margin:18px auto 0;padding:0 16px}
+  .bar{height:10px;background:var(--green-pale);border-radius:6px;overflow:hidden}
+  .bar span{display:block;height:100%;width:0;background:var(--green-bright);transition:width .4s}
+  .ptext{font-size:14px;color:var(--muted);text-align:right;margin-top:4px}
+  .warn{display:none;gap:10px;align-items:center;border:1px solid var(--bad);color:#7a3418;background:#FBEDE5;border-radius:12px;padding:10px 14px;margin-top:16px;font-size:14px}
+  .ico{width:22px;height:22px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .task{background:var(--white);border:1px solid var(--card-border);border-radius:16px;padding:22px 20px;margin-top:22px;box-shadow:0 2px 6px rgba(27,107,73,.07)}
+  .task h2{font-family:Cambria,Georgia,serif;color:var(--green-dark);font-size:24px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--green-dark);color:#fff;font-size:17px;font-family:Calibri,Arial,sans-serif;font-weight:700;flex-shrink:0}
+  .tag{display:inline-block;background:var(--mint);color:var(--green-dark);font-size:13px;font-weight:700;padding:3px 12px;border-radius:14px;margin-bottom:10px}
+  .inst{margin:4px 0 2px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .inst .ico{color:var(--green)}
+  .en{margin:0 0 14px;font-size:14px;color:var(--muted);font-style:italic}
+  .play{border:none;background:var(--green);color:#fff;border-radius:24px;padding:8px 16px;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .play .ico{width:18px;height:18px}
+  .play:hover{background:var(--green-dark)}
+  .actions{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+  .check{border:none;background:var(--green-dark);color:#fff;border-radius:10px;padding:10px 22px;font-size:16px;font-weight:700;cursor:pointer}
+  .check:hover{background:var(--green)}
+  .score{font-weight:700;color:var(--green-dark)}
+
+  .mark{font-weight:700;font-size:20px;min-width:20px}
+
+  /* Tarea 1: intruso */
+  .oddrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px dashed var(--card-border)}
+  .oddrow:first-child{border-top:none}
+  .oddrow .rl{font-weight:700;color:var(--green-dark);min-width:22px}
+  .odds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;flex:1}
+  .od{border:2px solid var(--green-pale);background:#fff;border-radius:12px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-size:15px;color:var(--text)}
+  .od .ico{width:34px;height:34px;color:var(--green-dark);stroke-width:1.6}
+  .od.sel{border-color:var(--green-dark);background:var(--mint);font-weight:700}
+  .oddrow.ok .od.sel{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok)}
+  .oddrow.bad .od.sel{border-color:var(--bad);box-shadow:0 0 0 2px var(--bad);background:#FBEDE5}
+  .oddrow.ok .mark{color:var(--ok)} .oddrow.bad .mark{color:var(--bad)}
+
+  /* Tarea 2: libreta del camarero */
+  .orders{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+  .pad{border:1px solid var(--card-border);border-radius:14px;overflow:hidden;background:#FFFDF6}
+  .padh{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg);border-bottom:1px solid var(--card-border)}
+  .padh .tbl{font-family:Cambria,Georgia,serif;font-weight:700;color:var(--green-dark);font-size:18px;flex:1}
+  .padb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;padding:10px 12px}
+  .cnt{display:flex;align-items:center;gap:6px;font-size:15px}
+  .cnt .ico{width:26px;height:26px;color:var(--green-dark);flex-shrink:0;stroke-width:1.6}
+  .cnt .nm{flex:1;min-width:0}
+  .cnt button{width:26px;height:26px;border-radius:50%;border:1px solid var(--green-pale);background:#fff;color:var(--green-dark);font-weight:700;cursor:pointer;padding:0;font-size:16px;line-height:1}
+  .cnt .v{width:22px;text-align:center;font-weight:700;font-family:Cambria,Georgia,serif;font-size:18px;color:var(--muted)}
+  .cnt .v.nz{color:var(--green-dark)}
+  .pad.ok{border-color:var(--ok)} .pad.ok .padh{background:#E3F6EB}
+  .pad.bad{border-color:var(--bad)} .pad.bad .padh{background:#FBEDE5}
+  .cnt.wrong .v{color:var(--bad)}
+  .pad.ok .mark{color:var(--ok)} .pad.bad .mark{color:var(--bad)}
+
+  /* Tarea 3: ¿quién lo dice? */
+  .says{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px}
+  .say{display:flex;align-items:center;gap:10px;border:1px solid var(--card-border);border-radius:12px;padding:8px 10px}
+  .say .ph{flex:1;font-family:Cambria,Georgia,serif;font-weight:700;color:var(--text);font-size:17px}
+  .who2{display:flex;gap:6px}
+  .wb{border:2px solid var(--green-pale);background:#fff;border-radius:10px;padding:4px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--muted);line-height:1.1}
+  .wb .ico{width:22px;height:22px;color:var(--green-dark)}
+  .wb.sel{border-color:var(--green-dark);background:var(--mint);color:var(--green-dark);font-weight:700}
+  .say.ok{border-color:var(--ok);background:#F3FBF6} .say.bad{border-color:var(--bad);background:#FDF5F0}
+  .say.ok .wb.sel{border-color:var(--ok)} .say.bad .wb.sel{border-color:var(--bad)}
+  .mini{border:none;background:var(--mint);color:var(--green-dark);border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0}
+  .mini .ico{width:16px;height:16px}
+
+  /* Tarea 4: menú del día */
+  .lmsg{border:1px solid var(--card-border);border-radius:14px;background:var(--bg);padding:12px 14px;margin-bottom:14px}
+  .lmh{display:flex;align-items:center;gap:10px;margin-bottom:6px;color:var(--green-dark)}
+  .lmh .avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+  .lmh .avatar .ico{width:18px;height:18px}
+  .lmt{font-size:17px;line-height:1.55}
+  .trays{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+  .tray{border:2px solid var(--card-border);border-radius:16px;padding:10px 12px;background:#FFFDF6}
+  .trh{display:flex;align-items:center;gap:10px;margin-bottom:6px;color:var(--green-dark)}
+  .trh .avatar{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+  .trh .avatar .ico{width:18px;height:18px}
+  .trh .mark{margin-left:auto}
+  .tray.ok{border-color:var(--ok)} .tray.bad{border-color:var(--bad)}
+  .tray.ok .mark{color:var(--ok)} .tray.bad .mark{color:var(--bad)}
+  .crow{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px dashed var(--card-border)}
+  .clab{width:62px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .copts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:1}
+  .co{border:2px solid var(--green-pale);background:#fff;border-radius:10px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-size:13px;color:var(--text)}
+  .co .ico{width:26px;height:26px;color:var(--green-dark);stroke-width:1.6}
+  .co.sel{border-color:var(--green-dark);background:var(--mint);font-weight:700}
+  .crow.ok .co.sel{border-color:var(--ok);background:#E3F6EB}
+  .crow.bad .co.sel{border-color:var(--bad);background:#FBEDE5}
+  .final{background:var(--green-dark);color:#fff;border-radius:16px;padding:22px;margin-top:26px;text-align:center}
+  .final .big{font-family:Cambria,Georgia,serif;font-size:30px;margin:6px 0}
+  .final button{background:#fff;color:var(--green-dark);border:none;border-radius:10px;padding:9px 20px;font-weight:700;font-size:15px;cursor:pointer;margin-top:8px}
+  footer{text-align:center;color:var(--muted);margin-top:26px;font-family:Cambria,Georgia,serif;font-size:18px}
+  @media (max-width:700px){h1{font-size:27px}.orders,.says{grid-template-columns:1fr}.trays{grid-template-columns:1fr}.od{font-size:13px}.od .ico{width:28px;height:28px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H5a1 1 0 0 1-1-1v-4zM20 15h-3v5h2a1 1 0 0 0 1-1v-4z"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-odd" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="12" cy="12" r="2.5"/><rect x="15.5" y="9.5" width="5" height="5" rx="1"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></symbol>
+    <symbol id="i-waiter" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M6 21v-5a6 6 0 0 1 12 0v5M10 12l2 2 2-2M3 13h6"/></symbol>
+    <symbol id="i-client" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+    <!-- comida y bebida -->
+    <symbol id="f-agua" viewBox="0 0 24 24"><path d="M6 4h12l-1.5 16h-9zM6.6 10h10.8"/></symbol>
+    <symbol id="f-zumo" viewBox="0 0 24 24"><path d="M6 7h12l-1.5 13h-9zM6.4 11h11.2M14 7l2-4h3"/></symbol>
+    <symbol id="f-cafe" viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></symbol>
+    <symbol id="f-cerveza" viewBox="0 0 24 24"><path d="M5 7h11v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM16 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2M5 7a3 3 0 0 1 3-3 3 3 0 0 1 5 0 3 3 0 0 1 3 3M9 11v6M12 11v6"/></symbol>
+    <symbol id="f-pollo" viewBox="0 0 24 24"><path d="M15.5 3.5a5 5 0 0 1 0 9.5L11 17.5l-2-2 4.5-4.5a5 5 0 0 1 2-7.5zM9 15.5l-3 3M6 18.5a1.6 1.6 0 1 1-2-2 1.6 1.6 0 1 1 2 2"/></symbol>
+    <symbol id="f-pescado" viewBox="0 0 24 24"><path d="M3 12c3-5 9-6 13-3l5-3v12l-5-3c-4 3-10 2-13-3z"/><circle cx="8" cy="11" r=".8"/></symbol>
+    <symbol id="f-carne" viewBox="0 0 24 24"><path d="M5 9c1-4 7-6 11-4s5 7 2 10-8 5-11 3-3-5-2-9z"/><circle cx="14" cy="10" r="2"/></symbol>
+    <symbol id="f-ensalada" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0zM7 11c0-3 2-5 4-5M12 11c0-4 3-6 5-5M9 8l2 3"/></symbol>
+    <symbol id="f-sopa" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0zM9 4c-1 1-1 3 0 4M13 4c-1 1-1 3 0 4M17 4c-1 1-1 3 0 4"/></symbol>
+    <symbol id="f-pasta" viewBox="0 0 24 24"><path d="M3 13h18a9 9 0 0 1-18 0zM7 13c1-3 3-3 4 0s3 3 4 0 3-3 4 0M16 3l-4 9"/></symbol>
+    <symbol id="f-arroz" viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0zM7 9.5h.01M10 8h.01M13 9h.01M16 8h.01M11.5 6h.01M8.5 6.5h.01"/></symbol>
+    <symbol id="f-helado" viewBox="0 0 24 24"><path d="M8 11l4 11 4-11M7 11a5 5 0 1 1 10 0z"/></symbol>
+    <symbol id="f-tarta" viewBox="0 0 24 24"><path d="M3 19h18v-7L3 7zM3 12l18 0M3 7l18 5"/><path d="M8 5V3"/></symbol>
+    <symbol id="f-fruta" viewBox="0 0 24 24"><path d="M12 8c-3-2-8-1-8 5 0 5 4 8 6 8 1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 6-3 6-8 0-6-5-7-8-5zM12 8c0-2 1-4 3-5"/></symbol>
+    <symbol id="f-tostada" viewBox="0 0 24 24"><path d="M5 20V10a4 4 0 0 1-1-2.5C4 5 7 4 12 4s8 1 8 3.5A4 4 0 0 1 19 10v10z"/></symbol>
+    <symbol id="f-bocadillo" viewBox="0 0 24 24"><path d="M3 10c0-2 2-3 9-3s9 1 9 3v1H3zM3 14h18v1c0 2-2 3-9 3s-9-1-9-3zM3 12.5c2 1 4-1 6 0s4 1 6 0 4-1 6 0"/></symbol>
+    <symbol id="f-queso" viewBox="0 0 24 24"><path d="M3 17l15-9 3 3v6zM3 17V13l15-5M8 15h.01M13 14.5h.01M17 13h.01"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <span class="eyebrow">Pre-A1 · Español · Prepara la Unidad 9</span>
+  <h1>¿Qué desea?</h1>
+  <p class="sub">La comida, la bebida y el restaurante.</p>
+</header>
+<div class="progress"><div class="bar"><span id="bar"></span></div><div class="ptext" id="ptext">0 / 25</div></div>
+
+<div class="wrap">
+  <div class="warn" id="warn"><svg class="ico"><use href="#i-info"/></svg><span>Tu navegador no tiene voz en español. Abre esta página en Microsoft Edge o Google Chrome para escuchar el audio.</span></div>
+
+  <!-- TAREA 1 -->
+  <section class="task">
+    <h2><span class="num">1</span>¿Cuál no va?</h2>
+    <span class="tag">Vocabulario: comida y bebida</span>
+    <p class="inst"><svg class="ico"><use href="#i-odd"/></svg>En cada fila, una palabra es diferente. Tócala.</p>
+    <p class="en">In each row, three words go together (for example, three drinks) and one is different. Tap the different one.</p>
+    <div id="odd"></div>
+    <div class="actions"><button class="check" data-task="1">Comprobar</button><span class="score" id="s1"></span></div>
+  </section>
+
+  <!-- TAREA 2 -->
+  <section class="task">
+    <h2><span class="num">2</span>La libreta del camarero</h2>
+    <span class="tag">Escuchar: pedir en una cafetería</span>
+    <p class="inst"><svg class="ico"><use href="#i-note"/></svg>Escucha el pedido de cada mesa y apunta cuántos: + y −.</p>
+    <p class="en">You are the waiter. Listen to each table's order and write how many of each thing with + and −.</p>
+    <div class="orders" id="orders"></div>
+    <div class="actions"><button class="check" data-task="2">Comprobar</button><span class="score" id="s2"></span></div>
+  </section>
+
+  <!-- TAREA 3 -->
+  <section class="task">
+    <h2><span class="num">3</span>¿Quién lo dice?</h2>
+    <span class="tag">Vocabulario: frases del restaurante</span>
+    <p class="inst"><svg class="ico"><use href="#i-waiter"/></svg>Lee la frase. ¿La dice el camarero o el cliente?</p>
+    <p class="en">Read (and listen to) each sentence. Who says it: the waiter (camarero) or the customer (cliente)?</p>
+    <div class="says" id="says"></div>
+    <div class="actions"><button class="check" data-task="3">Comprobar</button><span class="score" id="s3"></span></div>
+  </section>
+
+  <!-- TAREA 4 -->
+  <section class="task">
+    <h2><span class="num">4</span>El menú del día</h2>
+    <span class="tag">Leer: el menú del día</span>
+    <p class="inst"><svg class="ico"><use href="#i-note"/></svg>Lee el mensaje de Lucía y elige el menú de Lucía y el de Tomás.</p>
+    <p class="en">Read Lucía's message. Then, on each tray, choose one dish from each part of the menu: <b>primero</b> (first course), <b>segundo</b> (main course), <b>postre</b> (dessert) and <b>bebida</b> (drink).</p>
+    <div class="lmsg" id="lmsg"></div>
+    <div class="trays" id="trays"></div>
+    <div class="actions"><button class="check" data-task="4">Comprobar</button><span class="score" id="s4"></span></div>
+  </section>
+
+  <div class="final">
+    <div>Tu puntuación total</div>
+    <div class="big" id="total">0 / 25</div>
+    <div id="msg">Haz las cuatro tareas y pulsa «Comprobar».</div>
+    <button id="reset">Empezar otra vez</button>
+  </div>
+
+  <footer>¡Nos vemos en clase! — Fernanda.</footer>
+</div>
+
+<script>
+(function(){
+  const icon = (id) => '<svg class="ico"><use href="#'+id+'"/></svg>';
+  const el = (tag, cls, txt) => { const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
+  function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+  const NAME = {agua:'agua', zumo:'zumo', cafe:'café', cerveza:'cerveza', pollo:'pollo', pescado:'pescado', carne:'carne', ensalada:'ensalada', sopa:'sopa', pasta:'pasta', arroz:'arroz', helado:'helado', tarta:'tarta', fruta:'fruta', tostada:'tostada', bocadillo:'bocadillo', queso:'queso'};
+
+  /* ---------- VOZ (automática: mujer / hombre) ---------- */
+  const synth = window.speechSynthesis;
+  let vF = null, vM = null, fakeMale = false;
+  const FEMALE = /\b(elvira|luc[ií]a|helena|laura|m[oó]nica|paulina|marisol|abril|esperanza|ximena|triana|irene|estrella|dalia|elena|sof[ií]a|camila|catalina|salom[eé]|valentina|beatriz|candela|carlota|nuria|larissa|lola|marta|mar[ií]a|renata|yolanda|karina|andrea|tania|nora|carla|google español|female|mujer)\b/i;
+  const MALE = /\b([aá]lvaro|jorge|pablo|diego|ra[uú]l|enrique|arnau|dar[ií]o|tom[aá]s|juan|carlos|gonzalo|manuel|alonso|andr[eé]s|gerardo|lorenzo|cristian|federico|emilio|sa[uú]l|el[ií]as|alex|mateo|pedro|rodrigo|roberto|javier|luis|marcelo|mario|sergio|v[ií]ctor|yago|rafael|jos[eé]|nil|teo|luciano|alberto|francisco|miguel|antonio|male|hombre)\b/i;
+  function quality(v){
+    let q = 0;
+    if(/natural|neural|online/i.test(v.name)) q += 100;
+    if(/premium|enhanced|mejorada/i.test(v.name)) q += 80;
+    if(/google/i.test(v.name)) q += 60;
+    if(/^es[-_]ES/i.test(v.lang)) q += 30;
+    if(!v.localService) q += 5;
+    return q;
+  }
+  function loadVoices(){
+    if(!synth) return;
+    const all = synth.getVoices();
+    const es = all.filter(v => /^es/i.test(v.lang)).sort((a,b)=>quality(b)-quality(a));
+    const mal = es.filter(v => MALE.test(v.name) && !/female/i.test(v.name));
+    let fem = es.filter(v => FEMALE.test(v.name) && !mal.includes(v));
+    if(!fem.length) fem = es.filter(v => !mal.includes(v));
+    vF = fem[0] || es[0] || null;
+    vM = mal[0] || vF;
+    fakeMale = !mal.length;
+    document.getElementById('warn').style.display = (all.length && !es.length) ? 'flex' : 'none';
+  }
+  if(!synth){ document.getElementById('warn').style.display='flex'; }
+  else { loadVoices(); synth.onvoiceschanged = loadVoices; }
+
+  let curBtn = null, token = 0, st = null;
+  function setBtn(b, state){
+    if(!b) return;
+    b.dataset.state = state;
+    if(b.classList.contains('mini')){ b.innerHTML = state==='playing' ? icon('i-pause') : state==='paused' ? icon('i-play') : icon('i-speaker'); return; }
+    b.innerHTML = (state==='playing' ? icon('i-pause')+'Pausa' : state==='paused' ? icon('i-play')+'Seguir' : icon('i-speaker')+b.dataset.label);
+  }
+  function finish(my){ if(my !== token) return; setBtn(curBtn,'idle'); curBtn = null; st = null; }
+  function next(my){
+    if(!st || my !== token) return;
+    if(st.idx >= st.lines.length){ finish(my); return; }
+    const l = st.lines[st.idx];
+    const u = new SpeechSynthesisUtterance(l.t);
+    u.rate = l.r || 0.92; u.pitch = 1;
+    const v = l.v === 'M' ? vM : vF;
+    if(v){ u.voice = v; u.lang = v.lang; } else { u.lang = 'es-ES'; }
+    if(l.v === 'M' && fakeMale) u.pitch = 0.8;
+    u.onend = () => {
+      if(!st || my !== token) return;
+      st.idx++;
+      if(st.paused) return;
+      st.timer = setTimeout(()=>next(my), st.lines.length > 1 ? 350 : 0);
+    };
+    synth.speak(u);
+  }
+  function say(lines, btn){
+    if(!synth) return;
+    if(btn && btn === curBtn && st){
+      if(btn.dataset.state === 'playing'){ st.paused = true; clearTimeout(st.timer); if(synth.speaking) synth.pause(); setBtn(btn,'paused'); return; }
+      if(btn.dataset.state === 'paused'){ st.paused = false; setBtn(btn,'playing'); if(synth.paused) synth.resume(); else next(token); return; }
+    }
+    synth.cancel(); if(st) clearTimeout(st.timer);
+    setBtn(curBtn,'idle');
+    const my = ++token; curBtn = btn || null; setBtn(curBtn,'playing');
+    st = {lines, idx:0, paused:false, timer:null};
+    next(my);
+  }
+  const playBtn = (label) => { const b = el('button','play'); b.dataset.label = label; setBtn(b,'idle'); return b; };
+
+
+  /* ---------- PUNTUACIÓN ---------- */
+  const scores = {1:0,2:0,3:0,4:0};
+  const TOTAL = 25;
+  function updateTotal(){
+    const s = scores[1]+scores[2]+scores[3]+scores[4];
+    document.getElementById('total').textContent = s+' / '+TOTAL;
+    document.getElementById('ptext').textContent = s+' / '+TOTAL;
+    document.getElementById('bar').style.width = (s/TOTAL*100)+'%';
+    document.getElementById('msg').textContent =
+      s===TOTAL ? '¡Perfecto! Ya estás preparado/a para la Unidad 9.' :
+      s>=18 ? '¡Muy bien! Repasa los errores y vuelve a comprobar.' :
+      s>0 ? '¡Buen comienzo! Repite las tareas y vuelve a comprobar.' : 'Haz las cuatro tareas y pulsa «Comprobar».';
+  }
+
+  /* ---------- TAREA 1: ¿cuál no va? ---------- */
+  const T1 = [
+    [['agua','zumo','cerveza'],'pollo'],
+    [['helado','tarta','fruta'],'sopa'],
+    [['pescado','carne','pollo'],'cafe'],
+    [['ensalada','sopa','pasta'],'helado'],
+    [['cafe','zumo','agua'],'tarta']
+  ];
+  const odd = document.getElementById('odd');
+  T1.forEach(([grp,x],i)=>{
+    const r = el('div','oddrow'); r.dataset.ans = x;
+    r.appendChild(el('span','rl',(i+1)+'.'));
+    const g = el('div','odds');
+    shuffle(grp.concat([x])).forEach(k=>{
+      const b = el('button','od'); b.dataset.k = k; b.innerHTML = icon('f-'+k)+'<span>'+NAME[k]+'</span>';
+      b.addEventListener('click',()=>{ g.querySelectorAll('.od').forEach(y=>y.classList.remove('sel')); b.classList.add('sel'); r.classList.remove('ok','bad'); r.querySelector('.mark').textContent=''; });
+      g.appendChild(b);
+    });
+    r.appendChild(g); r.appendChild(el('span','mark')); odd.appendChild(r);
+  });
+
+  /* ---------- TAREA 2: libreta del camarero ---------- */
+  const ITEMS = ['cafe','agua','helado','tostada','cerveza','zumo','ensalada','bocadillo'];
+  const ORD = [
+    {v:'F', t:'Buenos días. Dos cafés, una tostada y un zumo, por favor.', a:{cafe:2, tostada:1, zumo:1}},
+    {v:'M', t:'Hola. Un bocadillo y una cerveza, por favor.', a:{bocadillo:1, cerveza:1}},
+    {v:'F', t:'Buenas tardes. Para mí, una ensalada y agua... y un café, por favor.', a:{ensalada:1, agua:1, cafe:1}},
+    {v:'M', t:'Buenas noches. Tres helados y dos zumos, por favor.', a:{helado:3, zumo:2}}
+  ];
+  const orders = document.getElementById('orders');
+  ORD.forEach((o,i)=>{
+    const p = el('div','pad'); p._o = o;
+    const h = el('div','padh'); h.appendChild(el('span','tbl','Mesa '+(i+1)));
+    const b = playBtn('Escucha'); b.addEventListener('click',()=>say([{t:o.t, v:o.v, r:0.85}], b)); h.appendChild(b);
+    h.appendChild(el('span','mark')); p.appendChild(h);
+    const body = el('div','padb');
+    ITEMS.forEach(k=>{
+      const c = el('div','cnt'); c.dataset.k = k;
+      c.innerHTML = icon('f-'+k); c.appendChild(el('span','nm',NAME[k]));
+      const minus = el('button',null,'−'), v = el('span','v','0'), plus = el('button',null,'+');
+      const upd = (d)=>{ const n = Math.max(0, Math.min(9, (+v.textContent)+d)); v.textContent = n; v.classList.toggle('nz', n>0); p.classList.remove('ok','bad'); c.classList.remove('wrong'); p.querySelector('.mark').textContent=''; };
+      minus.addEventListener('click',()=>upd(-1)); plus.addEventListener('click',()=>upd(1));
+      minus.setAttribute('aria-label','menos '+NAME[k]); plus.setAttribute('aria-label','más '+NAME[k]);
+      c.appendChild(minus); c.appendChild(v); c.appendChild(plus); body.appendChild(c);
+    });
+    p.appendChild(body); orders.appendChild(p);
+  });
+
+  /* ---------- TAREA 3: ¿quién lo dice? ---------- */
+  const T3 = [['¿Qué desea?','c'],['Para mí, una sopa, por favor.','k'],['¿Algo más?','c'],['¿Tienen tarta?','k'],
+              ['Sí, tenemos tarta de queso.','c'],['¿Cuánto es?','k'],['Son ocho euros.','c'],['La cuenta, por favor.','k']];
+  const says = document.getElementById('says');
+  T3.forEach(([ph,w],i)=>{
+    const r = el('div','say'); r.dataset.ans = w;
+    const m = el('button','mini'); m.dataset.label=''; setBtn(m,'idle'); m.setAttribute('aria-label','Escuchar');
+    m.addEventListener('click',()=>say([{t:ph, v: i%2 ? 'M':'F', r:0.88}], m)); r.appendChild(m);
+    r.appendChild(el('span','ph',ph));
+    const ww = el('div','who2');
+    [['c','i-waiter','camarero'],['k','i-client','cliente']].forEach(([k,ic,lbl])=>{
+      const b = el('button','wb'); b.dataset.v = k; b.innerHTML = icon(ic)+lbl;
+      b.addEventListener('click',()=>{ ww.querySelectorAll('.wb').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); r.classList.remove('ok','bad'); });
+      ww.appendChild(b);
+    });
+    r.appendChild(ww); says.appendChild(r);
+  });
+
+  /* ---------- TAREA 4: el menú del día (leer) ---------- */
+  const MSG = '¡Hola! Estoy en un restaurante con mi amigo Tomás. Yo, de primero, sopa. De segundo, pescado. De postre, fruta. Y para beber, agua. Tomás, de primero, ensalada. De segundo, pollo. De postre, helado. Y para beber, una cerveza. ¡Son veinticuatro euros!';
+  const COURSES = [['primero',['ensalada','sopa','pasta']],['segundo',['pollo','pescado','carne']],['postre',['fruta','helado','tarta']],['bebida',['agua','zumo','cerveza']]];
+  const TRAYS = [['Lucía','#C98A12',{primero:'sopa',segundo:'pescado',postre:'fruta',bebida:'agua'}],['Tomás','#1B8A5A',{primero:'ensalada',segundo:'pollo',postre:'helado',bebida:'cerveza'}]];
+  const lmsg = document.getElementById('lmsg');
+  const lh = el('div','lmh'); lh.innerHTML = '<span class="avatar" style="background:#C98A12">'+icon('i-person')+'</span><b>Lucía</b>';
+  const lb = el('button','mini'); lb.dataset.label=''; setBtn(lb,'idle'); lb.setAttribute('aria-label','Escuchar');
+  lb.addEventListener('click',()=>say([{t:MSG, v:'F', r:0.85}], lb)); lh.appendChild(lb);
+  lmsg.appendChild(lh); lmsg.appendChild(el('div','lmt',MSG));
+  const trays = document.getElementById('trays');
+  TRAYS.forEach(([who,col,ans])=>{
+    const t = el('div','tray'); t._ans = ans;
+    const h = el('div','trh'); h.innerHTML = '<span class="avatar" style="background:'+col+'">'+icon('i-person')+'</span><b>El menú de '+who+'</b>';
+    h.appendChild(el('span','mark')); t.appendChild(h);
+    COURSES.forEach(([c,opts])=>{
+      const row = el('div','crow'); row.dataset.c = c;
+      row.appendChild(el('span','clab',c));
+      const o = el('div','copts');
+      opts.forEach(k=>{
+        const b = el('button','co'); b.dataset.k = k; b.innerHTML = icon('f-'+k)+'<span>'+NAME[k]+'</span>';
+        b.addEventListener('click',()=>{ o.querySelectorAll('.co').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); row.classList.remove('ok','bad'); t.classList.remove('ok','bad'); t.querySelector('.mark').textContent=''; });
+        o.appendChild(b);
+      });
+      row.appendChild(o); t.appendChild(row);
+    });
+    trays.appendChild(t);
+  });
+
+  /* ---------- COMPROBAR ---------- */
+  document.querySelectorAll('.check[data-task]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const t = btn.dataset.task; let n=0, max=0;
+      if(t==='1'){
+        max = T1.length;
+        odd.querySelectorAll('.oddrow').forEach(r=>{ const s = r.querySelector('.od.sel'); const ok = s && s.dataset.k === r.dataset.ans; r.classList.remove('ok','bad'); r.classList.add(ok?'ok':'bad'); r.querySelector('.mark').textContent = ok?'✓':'✗'; if(ok) n++; });
+      }
+      if(t==='2'){
+        max = ORD.length;
+        orders.querySelectorAll('.pad').forEach(p=>{
+          let ok = true;
+          p.querySelectorAll('.cnt').forEach(c=>{ const want = p._o.a[c.dataset.k] || 0; const got = +c.querySelector('.v').textContent; const good = want === got; c.classList.toggle('wrong', !good); if(!good) ok = false; });
+          p.classList.remove('ok','bad'); p.classList.add(ok?'ok':'bad'); p.querySelector('.mark').textContent = ok?'✓':'✗'; if(ok) n++;
+        });
+      }
+      if(t==='3'){
+        max = T3.length;
+        says.querySelectorAll('.say').forEach(r=>{ const s = r.querySelector('.wb.sel'); const ok = s && s.dataset.v === r.dataset.ans; r.classList.remove('ok','bad'); r.classList.add(ok?'ok':'bad'); if(ok) n++; });
+      }
+      if(t==='4'){
+        max = 8;
+        trays.querySelectorAll('.tray').forEach(tr=>{
+          let all = true;
+          tr.querySelectorAll('.crow').forEach(row=>{ const sel = row.querySelector('.co.sel'); const ok = sel && sel.dataset.k === tr._ans[row.dataset.c]; row.classList.remove('ok','bad'); row.classList.add(ok?'ok':'bad'); if(ok) n++; else all = false; });
+          tr.classList.remove('ok','bad'); tr.classList.add(all?'ok':'bad'); tr.querySelector('.mark').textContent = all?'✓':'✗';
+        });
+      }
+      scores[t]=n;
+      document.getElementById('s'+t).textContent = n+' / '+max;
+      updateTotal();
+    });
+  });
+  document.getElementById('reset').addEventListener('click',()=>location.reload());
+})();
+</script>
+</body>
+</html>
